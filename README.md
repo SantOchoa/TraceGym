@@ -95,9 +95,18 @@ npm run build
    # Opcional, por defecto gemini-4-hydrogen
    VITE_GEMINI_MODEL=gemini-4-hydrogen
    ```
-3. Reinicia `npm run dev`. Para publicar, `npm run deploy` incluye la clave en el build. En GitHub Actions, crea el secreto `GEMINI_API_KEY` (y, si quieres, la variable `GEMINI_MODEL`).
+3. Reinicia `npm run dev`. Para el sitio publicado, crea en GitHub el secreto `GEMINI_API_KEY` (y, si quieres, la variable `GEMINI_MODEL`) en *Settings → Secrets and variables → Actions*.
 
 > ⚠️ La clave queda dentro del JavaScript publicado y cualquiera que abra el sitio puede verla. En Google Cloud Console, restríngela a la API de Gemini y al sitio web `https://santochoa.github.io/*`, y vigila su uso.
+
+### Publicar en GitHub Pages
+
+El workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) compila el proyecto y publica `dist/` en cada push a `main`.
+
+1. En el repositorio: **Settings → Pages → Build and deployment → Source → `GitHub Actions`**.
+   > Si se deja en *Deploy from a branch*, GitHub sirve el `index.html` sin compilar (apunta a `/src/main.tsx`) y la página se ve **en blanco**.
+2. Haz push a `main` (o en **Actions → Deploy to GitHub Pages → Run workflow**).
+3. El sitio queda en `https://santochoa.github.io/TraceGym/`.
 
 ---
 
