@@ -20,7 +20,6 @@ import { VerificationView } from './components/VerificationView';
 import { BlindSpotsMap } from './components/BlindSpotsMap';
 import { CustomSnippetModal } from './components/CustomSnippetModal';
 import { SessionModeModal } from './components/SessionModeModal';
-import { AiCoachView } from './components/AiCoachView';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AppTab>('challenge');
@@ -164,20 +163,6 @@ export const App: React.FC = () => {
     }
   };
 
-  // Practice a specific bank snippet recommended by the AI coach
-  const handlePracticeSnippet = (snippetId: string) => {
-    const snippet = SNIPPETS_BANK.find(s => s.id === snippetId);
-    if (!snippet) return;
-    const mutation = getAvailableMutation(snippet);
-    if (!mutation) return;
-    setCurrentSnippet(snippet);
-    setCurrentMutation(mutation);
-    setSelectedConcept(snippet.concept);
-    setSelectedDifficulty(snippet.difficulty);
-    setVerificationData(null);
-    setActiveTab('challenge');
-  };
-
   // Handle custom snippet creation
   const handleCustomChallengeCreated = (
     customSnippet: CodeSnippet,
@@ -258,15 +243,6 @@ export const App: React.FC = () => {
           <CustomSnippetModal
             onChallengeCreated={handleCustomChallengeCreated}
             onCancel={() => setActiveTab('challenge')}
-          />
-        )}
-
-        {/* AI Coach (Gemini) Tab */}
-        {activeTab === 'coach' && (
-          <AiCoachView
-            streak={streak}
-            onPracticeSnippet={handlePracticeSnippet}
-            onPracticeGenerated={handleCustomChallengeCreated}
           />
         )}
 

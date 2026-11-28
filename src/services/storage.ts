@@ -209,5 +209,6 @@ export function clearAllData(): void {
   localStorage.removeItem(STORAGE_KEY_ATTEMPTS);
   localStorage.removeItem(STORAGE_KEY_SPACED);
   localStorage.removeItem(STORAGE_KEY_STREAK);
+  // Datos que dejó el Coach IA (ya eliminado) en navegadores que lo usaron
   localStorage.removeItem('tracegym_ai_coach_v1');
 }

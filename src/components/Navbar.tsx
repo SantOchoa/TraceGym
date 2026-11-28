@@ -1,5 +1,5 @@
 import React from 'react';
-import { Target, Zap, Clock, Code2, RefreshCw, Sparkles } from 'lucide-react';
+import { Target, Zap, Clock, Code2, RefreshCw } from 'lucide-react';
 import { AppTab } from '../types';
 
 interface NavbarProps {
@@ -89,18 +89,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Code2 className="w-3.5 h-3.5 text-[#71717A]" />
             <span>Pegar Código</span>
           </button>
-
-          <button
-            onClick={() => setActiveTab('coach')}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all duration-200 flex items-center space-x-1.5 ${
-              activeTab === 'coach'
-                ? 'bg-white text-[#0A0A0A] shadow-xs font-semibold'
-                : 'text-[#71717A] hover:text-[#0A0A0A]'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#FF0033]" />
-            <span>Coach IA</span>
-          </button>
         </nav>
 
         {/* Status & Repasar CTA */}
@@ -158,12 +146,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           className={`py-1 px-2 ${activeTab === 'custom' ? 'text-[#0A0A0A] font-bold border-b-2 border-[#FF0033]' : 'text-[#71717A]'}`}
         >
           Pegar
-        </button>
-        <button
-          onClick={() => setActiveTab('coach')}
-          className={`py-1 px-2 ${activeTab === 'coach' ? 'text-[#0A0A0A] font-bold border-b-2 border-[#FF0033]' : 'text-[#71717A]'}`}
-        >
-          Coach IA
         </button>
       </div>
     </header>

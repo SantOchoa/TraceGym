@@ -8,7 +8,7 @@ export type Concept =
 
 export type Difficulty = 'básico' | 'medio' | 'avanzado';
 
-export type AppTab = 'challenge' | 'blindspots' | 'custom' | 'session' | 'coach';
+export type AppTab = 'challenge' | 'blindspots' | 'custom' | 'session';
 
 export interface ConceptMeta {
   id: Concept;
